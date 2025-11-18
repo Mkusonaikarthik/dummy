@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>traficlight</title>
+    <style>
+        body{
+            background-color: cornflowerblue;
+        }
+        .box{
+            margin-top: 50px;
+            margin-left: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            height: 500px;
+            width: 230px;
+            border-radius: 30px;
+            box-shadow: 0px 0px 20px white;
+            background-color: black;
+        }
+        .cr1,.cr2,.cr3{
+            transition: all 0.50s ease-in-out;
+            background-color: white;
+        }
+        .cr1{
+            
+            /* position: relative; */
+            /* top: 30px; */
+            /* left: 40px; */
+            height: 100px;
+            width: 100px;
+            /* background-color: red; */
+            border: 2px solid wheat;
+            border-radius: 50%;
+        }
+        .cr2{
+            height: 100px;
+            width: 100px;
+            /* position: relative; */
+            /* top: 80px; */
+            /* left: 40px; */
+            /* background-color: yellow; */
+            border: 2px solid wheat;
+            border-radius: 50%;
+        }
+        .cr3{
+            height: 100px;
+            width: 100px;
+            /* position: relative; */
+            /* top: 150px; */
+            /* left: 40px; */
+            /* background-color: green; */
+            border: 2px solid wheat;
+            border-radius: 50%;
+        }
+        .btns{
+            position: absolute;
+            top: 50px;
+            left: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            height: 500px;
+            width: 230px;
+            /* background-color: black; */
+        }
+        button{
+            height: 80px;
+            width: 100px;
+            color: wheat;
+            font-size: x-large;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            letter-spacing: 2px;
+            background-color: blue;
+            border: none;
+            border-radius: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="cr1"></div>
+        <div class="cr2"></div>
+        <div class="cr3"></div>
+    </div>
+    <div class="btns">
+        <button onclick="stop()" id="b1">STOP</button>
+        <button onclick="wait()" id="b2">WAIT</button>
+        <button onclick="go()" id="b3">GO</button>
+    </div>
+    <script>
+        const btn1=document.getElementById("b1");
+        const btn2=document.getElementById("b2");
+        const btn3=document.getElementById("b3");
+        const cr1=document.querySelector(".cr1");
+        const cr2=document.querySelector(".cr2");
+        const cr3=document.querySelector(".cr3");
+        function stop(){
+            cr1.style.backgroundColor=rgb(255,0,0);
+            cr2.style.backgroundColor=rgb(255,255,255);
+            cr3.style.backgroundColor=rgb(255,255,255); 
+            // btn1.style.color=yellow
+            // btn1.innerHTML="please stop"           
+            // btn2.style.color=white
+            // btn2.innerHTML="wait"
+            // btn3.style.color=white
+            // btn3.innerHTML="go"
+        }
+        function wait(){
+            cr1.style.backgroundColor=rgb(255,255,255);
+            cr2.style.backgroundColor=rgb(255,255,0);
+            cr3.style.backgroundColor=rgb(255,255,255);
+            // btn1.style.color=white
+            // btn1.innerHTML="go"
+            // btn2.style.color=yellow
+            // btn2.innerHTML="please wait"
+            // btn3.style.color=white
+            // btn3.innerHTML="go"
+            
+        }
+        function go(){
+            cr1.style.backgroundColor=rgb(255,255,255);
+            cr2.style.backgroundColor=rgb(255,255,255);
+            cr3.style.backgroundColor=rgb(0,255,0);
+            // btn1.style.color=white
+            // btn1.innerHTML="go"
+            // btn2.style.color=white
+            // btn2.innerHTML="wait"
+            // btn3.style.color=yellow
+            // btn3.innerHTML="go slow"
+            
+            
+        }
+    </script>
+</body>
+</html>
